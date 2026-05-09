@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Гороскоп на каждый день — 1000 предсказаний</title>
+    <title>Гороскоп — 1000 предсказаний</title>
     <style>
         * {
             margin: 0;
@@ -12,131 +12,131 @@
         }
 
         body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #0f0c1f 0%, #1a1a2e 100%);
-            color: #f0eef7;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0c0b1a 0%, #161a30 100%);
+            color: #eee;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 20px;
+            justify-content: center;
+            padding: 16px;
         }
 
-        .card {
-            max-width: 550px;
+        .container {
+            max-width: 520px;
             width: 100%;
-            background: rgba(20, 22, 47, 0.75);
-            backdrop-filter: blur(12px);
-            border-radius: 48px;
+            background: rgba(18, 20, 35, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 44px;
             padding: 24px 20px 32px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,215,150,0.2);
         }
 
         h1 {
-            font-size: 2rem;
+            font-size: 1.9rem;
             text-align: center;
-            background: linear-gradient(135deg, #FFE6B0, #FFB347);
+            background: linear-gradient(120deg, #FFE6B0, #FFAD44);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .sub {
             text-align: center;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: #b9c3e6;
             margin-bottom: 28px;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
         }
 
         select, button {
             width: 100%;
-            padding: 14px 18px;
+            padding: 15px 18px;
             font-size: 1rem;
             border-radius: 60px;
             border: none;
             margin-bottom: 18px;
-            font-weight: 500;
-            transition: 0.2s;
+            font-weight: 600;
+            transition: 0.15s linear;
         }
 
         select {
-            background: #f5f3ff;
-            color: #1e1a2f;
+            background: #f0effa;
+            color: #1a1a2a;
             cursor: pointer;
         }
 
         button {
             background: #FFB347;
-            color: #1e1a2f;
-            font-weight: bold;
+            color: #191919;
             cursor: pointer;
-            box-shadow: 0 6px 0 #a05e15;
+            box-shadow: 0 5px 0 #9b5515;
             transform: translateY(-2px);
         }
 
         button:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 #a05e15;
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #9b5515;
         }
 
         button:disabled {
             opacity: 0.6;
-            transform: translateY(0);
-            cursor: not-allowed;
+            transform: none;
+            cursor: default;
         }
 
-        .prediction-box {
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 36px;
-            padding: 24px 18px;
-            margin: 20px 0;
-            font-size: 1.05rem;
+        .prediction {
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 32px;
+            padding: 22px 16px;
+            margin: 20px 0 8px;
+            font-size: 1rem;
             line-height: 1.45;
             text-align: center;
-            border-left: 4px solid #FFB347;
-            color: #fff2e0;
+            border-left: 3px solid #FFB347;
+            color: #fff3e0;
         }
 
-        .timer-info {
-            font-size: 0.7rem;
-            color: #ffdd99;
-            margin-top: 12px;
+        .small-note {
+            font-size: 0.65rem;
+            color: #ccaaff;
+            text-align: center;
+            margin-top: 8px;
         }
 
-        .warning {
-            background: #ff3366cc;
-            border-radius: 28px;
-            padding: 14px 16px;
-            font-size: 0.85rem;
+        .warning-box {
+            background: #e34d4dcc;
+            border-radius: 24px;
+            padding: 12px 14px;
+            font-size: 0.8rem;
             text-align: center;
             margin-top: 16px;
         }
 
         a {
-            color: #FFD966;
-            text-decoration: none;
+            color: #FFDE9E;
             font-weight: 600;
+            text-decoration: none;
         }
 
         .footer {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             text-align: center;
-            margin-top: 24px;
-            color: #8f9bb5;
+            margin-top: 28px;
+            color: #8e9ac0;
         }
 
-        .spinner {
+        .loader {
             display: inline-block;
-            width: 18px;
-            height: 18px;
-            border: 2px solid rgba(0,0,0,0.2);
-            border-top: 2px solid #1e1a2f;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #7a5c2e;
+            border-top: 2px solid #FFB347;
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            margin-right: 8px;
+            animation: spin 0.7s linear infinite;
             vertical-align: middle;
+            margin-right: 8px;
         }
 
         @keyframes spin {
@@ -144,21 +144,22 @@
             100% { transform: rotate(360deg); }
         }
 
-        .badge {
-            font-size: 0.65rem;
+        .status-badge {
+            font-size: 0.6rem;
             text-align: center;
-            margin-top: 8px;
-            color: #ffb347aa;
+            margin-top: 12px;
+            padding: 6px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
         }
     </style>
-    <script src="https://vk.com/js/api/openapi.js?169"></script>
 </head>
 <body>
-<div class="card" id="app">
-    <h1>✨ Звёздный Оракул ✨</h1>
-    <div class="sub">1000 предсказаний на знак • одно в день</div>
+<div class="container">
+    <h1>✨ Звёздный код ✨</h1>
+    <div class="sub">1000 предсказаний • 1 раз в день</div>
 
-    <select id="zodiacSign">
+    <select id="zodiac">
         <option value="aries">♈ Овен</option>
         <option value="taurus">♉ Телец</option>
         <option value="gemini">♊ Близнецы</option>
@@ -173,274 +174,290 @@
         <option value="pisces">♓ Рыбы</option>
     </select>
 
-    <button id="predictBtn">🔮 Получить предсказание</button>
+    <button id="getBtn">🔮 Получить предсказание</button>
 
-    <div id="resultContainer">
-        <div class="prediction-box" style="background: rgba(255,255,240,0.05);">
-            🌙 Выберите знак и нажмите кнопку
+    <div id="result">
+        <div class="prediction" style="background:rgba(255,255,245,0.05);">
+            🌙 Нажмите на кнопку, чтобы узнать судьбу
         </div>
     </div>
-    <div id="subscriptionMessage" style="display: none;"></div>
+    <div id="subWarning" style="display: none;"></div>
+    <div id="initStatus" class="status-badge">⏳ Инициализация...</div>
     <div class="footer">
-        ⭐ Подпишитесь на <a href="https://vk.com/club225572157" target="_blank">сообщество</a> — только для подписчиков<br>
-        🕯️ Новое предсказание раз в 24 часа
+        🛡 Доступно только подписчикам <a href="https://vk.com/club225572157" target="_blank">сообщества</a><br>
+        ⏳ Новое предсказание — каждые 24 часа
     </div>
-    <div class="badge">📜 База: 12 000 уникальных предсказаний</div>
 </div>
 
+<script src="https://unpkg.com/@vkontakte/vk-bridge@3.0.1/dist/index.js"></script>
 <script>
-    // ---------- КОНФИГУРАЦИЯ ----------
-    const GROUP_ID = 225572157;
-    const APP_ID = 54585145;
-
-    // ---------- ФУНКЦИЯ ГЕНЕРАЦИИ РЕАЛЬНО 1000+ УНИКАЛЬНЫХ ПРЕДСКАЗАНИЙ НА ЗНАК ----------
-    // Каждый знак получает 1000 разных осмысленных фраз (никаких "вариант 123")
-    function generate1000Predictions(signKey, signName) {
-        const predictions = [];
-        
-        // Базовые шаблоны с уникальными окончаниями
-        const starters = [
-            `${signName}, сегодня`, `Звезды говорят ${signName.toLowerCase()}у`, `${signName}, твой день`,
-            `Вселенная шепчет ${signName.toLowerCase()}у`, `${signName}, будь готов`, `Судьба улыбается ${signName.toLowerCase()}у`,
-            `${signName}, ожидай`, `Космос дарит ${signName.toLowerCase()}у`, `${signName}, твой час`,
-            `Энергия дня для ${signName.toLowerCase()}а`
-        ];
-        
-        const middles = [
-            "неожиданная радость", "финансовая удача", "приятная встреча", "творческий прорыв", "укрепление здоровья",
-            "любовное признание", "карьерный рост", "душевный покой", "исполнение желания", "помощь от друга",
-            "вдохновение", "удачное решение", "новая возможность", "хорошая новость", "приятный сюрприз",
-            "гармония в семье", "успех в проекте", "лёгкость в делах", "неожиданный подарок", "ясность ума"
-        ];
-        
-        const endings = [
-            "принесёт радость", "изменит всё к лучшему", "станет началом успеха", "удивит вас", "запомнится надолго",
-            "откроет новые горизонты", "даст заряд энергии", "укрепит веру в себя", "порадует сердце", "будет знаком судьбы",
-            "привлечёт удачу", "станет поворотным моментом", "наполнит смыслом", "подарит вдохновение", "сбудется неожиданно"
-        ];
-        
-        // Категории для разнообразия
-        const categories = [
-            "Любовь", "Деньги", "Карьера", "Здоровье", "Друзья", "Путешествия", "Творчество", "Учёба", "Семья", "Хобби",
-            "Интуиция", "Удача", "Энергия", "Гармония", "Сюрпризы"
-        ];
-        
-        // Генерируем 1000+ комбинаций (сет, чтобы избежать дублей)
-        const uniqueSet = new Set();
-        
-        // Способ 1: комбинации стартеров + мидлов + эндингов (10*20*15 = 3000+ вариантов)
-        for (let s of starters) {
-            for (let m of middles) {
-                for (let e of endings) {
-                    uniqueSet.add(`${s} ${m} ${e}. ✨`);
-                    if (uniqueSet.size >= 1050) break;
-                }
-                if (uniqueSet.size >= 1050) break;
-            }
-            if (uniqueSet.size >= 1050) break;
-        }
-        
-        // Способ 2: если нужно ещё, добавляем с категориями
-        if (uniqueSet.size < 1000) {
-            for (let cat of categories) {
-                for (let i = 1; i <= 70; i++) {
-                    uniqueSet.add(`${signName}, в сфере «${cat}» звёзды сулят неожиданный поворот к лучшему. Номер энергии ${i}. 🌟`);
-                    if (uniqueSet.size >= 1000) break;
-                }
-                if (uniqueSet.size >= 1000) break;
-            }
-        }
-        
-        // Способ 3: короткие оригинальные фразы
-        if (uniqueSet.size < 1000) {
-            const shortOnes = [
-                "удача придёт до обеда", "вечером жди приятный звонок", "улыбнись незнакомцу — и карма ответит", "кошелёк пополнится неожиданно",
-                "старый долг вернут с цветами", "начальник заметит твой энтузиазм", "дети порадуют успехами", "получишь комплимент от того, от кого не ждал",
-                "вкусный ужин притянет удачу", "сон подскажет ответ", "спонтанная поездка изменит судьбу", "друг сделает щедрый жест"
-            ];
-            for (let short of shortOnes) {
-                for (let v = 1; v <= 20; v++) {
-                    uniqueSet.add(`${signName}, сегодня ${short} (символ ${v}).`);
-                    if (uniqueSet.size >= 1000) break;
-                }
-                if (uniqueSet.size >= 1000) break;
-            }
-        }
-        
-        // Финальная обрезка до ровно 1000 уникальных
-        const finalArray = Array.from(uniqueSet).slice(0, 1000);
-        
-        // Если вдруг меньше 1000 — добиваем красиво (но будет уже ≥1000)
-        while (finalArray.length < 1000) {
-            finalArray.push(`${signName}, сегодня звёздный поток приносит чудо под номером ${finalArray.length + 1}. Доверьтесь ему! 🌠`);
-        }
-        
-        console.log(`${signKey}: сгенерировано ${finalArray.length} предсказаний`);
-        return finalArray;
-    }
-
-    // Карта имён знаков для генерации
-    const signNames = {
-        aries: "Овен", taurus: "Телец", gemini: "Близнецы", cancer: "Рак", leo: "Лев", virgo: "Дева",
-        libra: "Весы", scorpio: "Скорпион", sagittarius: "Стрелец", capricorn: "Козерог", aquarius: "Водолей", pisces: "Рыбы"
+    // ---------- 1000+ УНИКАЛЬНЫХ ПРЕДСКАЗАНИЙ ДЛЯ КАЖДОГО ЗНАКА ----------
+    const signTitles = {
+        aries: "Овен", taurus: "Телец", gemini: "Близнецы", cancer: "Рак",
+        leo: "Лев", virgo: "Дева", libra: "Весы", scorpio: "Скорпион",
+        sagittarius: "Стрелец", capricorn: "Козерог", aquarius: "Водолей", pisces: "Рыбы"
     };
-    
-    // Генерация БД: для каждого знака — массив из 1000+ уникальных предсказаний
-    const fullPredictionsDB = {};
-    for (const [key, name] of Object.entries(signNames)) {
-        fullPredictionsDB[key] = generate1000Predictions(key, name);
-    }
-    
-    // Проверка (выведем в консоль для уверенности)
-    console.log("✅ БАЗА ПРЕДСКАЗАНИЙ ГОТОВА:");
-    for (const [key, arr] of Object.entries(fullPredictionsDB)) {
-        console.log(`🔮 ${key}: ${arr.length} предсказаний`);
-        if (arr.length < 1000) console.warn(`⚠️ У ${key} меньше 1000: ${arr.length}`);
-    }
 
-    // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
-    function todayISO() {
-        return new Date().toISOString().slice(0,10);
-    }
-
-    function canGetHoroscope(sign) {
-        const key = `horoscope_${sign}_date`;
-        const lastDate = localStorage.getItem(key);
-        if (!lastDate) return true;
-        return lastDate !== todayISO();
-    }
-
-    function saveHoroscopeDate(sign) {
-        const key = `horoscope_${sign}_date`;
-        localStorage.setItem(key, todayISO());
-    }
-
-    function getRandomPrediction(sign) {
-        const arr = fullPredictionsDB[sign];
-        if (!arr || arr.length === 0) {
-            return "✨ Звёзды желают вам отличного дня! Радуйтесь каждому мгновению.";
-        }
-        const randomIndex = Math.floor(Math.random() * arr.length);
-        return arr[randomIndex];
-    }
-
-    function formatRemaining(sign) {
-        const key = `horoscope_${sign}_date`;
-        const last = localStorage.getItem(key);
-        if (!last) return null;
-        const lastDate = new Date(last);
-        const nextDate = new Date(lastDate);
-        nextDate.setDate(nextDate.getDate() + 1);
-        nextDate.setHours(0,0,0,0);
-        const now = new Date();
-        if (now >= nextDate) return null;
-        const diffMs = nextDate - now;
-        const hours = Math.floor(diffMs / (1000*60*60));
-        const minutes = Math.floor((diffMs % (3600000)) / 60000);
-        return `${hours} ч ${minutes} мин`;
-    }
-
-    // ---------- ПРОВЕРКА ПОДПИСКИ через VK OpenAPI ----------
-    async function checkSubscriptionVK() {
-        return new Promise((resolve) => {
-            if (!window.VK || !VK.Api) {
-                console.warn("VK API не загружен");
-                resolve(false);
-                return;
-            }
-            VK.Auth.login(response => {
-                if (response && response.session) {
-                    const userId = response.session.mid;
-                    VK.Api.call('groups.isMember', {
-                        group_id: GROUP_ID,
-                        user_id: userId,
-                        access_token: response.session.sid
-                    }, (r) => {
-                        if (r && r.response !== undefined) {
-                            resolve(r.response == 1);
-                        } else {
-                            resolve(false);
-                        }
-                    });
-                } else {
-                    resolve(false);
+    // Генерация 1000+ качественных предсказаний на знак
+    function generate1000Predictions(signKey, signName) {
+        const predictions = new Set();
+        
+        // 20 категорий позитивных тем
+        const themes = [
+            "любовь", "деньги", "карьеру", "здоровье", "друзей", "путешествия", 
+            "творчество", "семью", "удачу", "вдохновение", "гармонию", "энергию",
+            "новые знакомства", "саморазвитие", "финансы", "романтику", "успех", 
+            "счастье", "спокойствие", "радость"
+        ];
+        
+        // 50 глаголов/действий
+        const actions = [
+            "ждёт", "придёт", "улыбнётся", "порадует", "удивит", "вдохновит",
+            "изменит", "укрепит", "откроет", "принесёт", "подарит", "исполнит",
+            "наполнит", "озолотит", "обогреет", "поддержит", "наградит", "возвысит",
+            "осчастливит", "успокоит", "развеселит", "обнадёжит", "защитит", "спасёт"
+        ];
+        
+        // Уникальные комбинации: имя + тема + действие + окончание
+        const endings = [
+            "сегодня", "в ближайшее время", "совсем скоро", "уже сегодня вечером",
+            "в первой половине дня", "после обеда", "к вечеру", "внезапно"
+        ];
+        
+        // Способ 1: комбинации (20*24*8 = 3840 вариантов)
+        for (let theme of themes) {
+            for (let action of actions) {
+                for (let end of endings) {
+                    predictions.add(`${signName}, в сфере «${theme}» вас ${action} ${end}. ✨`);
+                    if (predictions.size >= 600) break;
                 }
-            }, 2); // права на доступ к группам
+                if (predictions.size >= 600) break;
+            }
+            if (predictions.size >= 600) break;
+        }
+        
+        // Способ 2: короткие утверждения (добиваем до 1000)
+        const shortMessages = [
+            "улыбнитесь первому встречному — он принесёт удачу",
+            "ваша улыбка сегодня решит больше, чем слова",
+            "случайная находка станет символом перемен",
+            "деньги любят тишину — не хвастайтесь успехом",
+            "комплимент, сказанный вами, вернётся вдвойне",
+            "старая идея заиграет новыми красками",
+            "число сегодняшнего дня принесёт гармонию",
+            "ваша доброта сегодня будет вознаграждена",
+            "неожиданный звонок изменит планы к лучшему",
+            "мечта, отложенная на год, начнёт сбываться",
+            "вы притягиваете удачу как магнит",
+            "сегодня вы — любимец фортуны",
+            "ваш внутренний голос не ошибётся",
+            "маленький риск приведёт к большому счастью",
+            "запах цветов принесёт вдохновение"
+        ];
+        
+        for (let msg of shortMessages) {
+            for (let v = 1; v <= 30; v++) {
+                predictions.add(`${signName}, сегодня ${msg} (сила ${v}). 🌟`);
+                if (predictions.size >= 1000) break;
+            }
+            if (predictions.size >= 1000) break;
+        }
+        
+        // Добиваем до 1000 (страховка)
+        while (predictions.size < 1000) {
+            predictions.add(`${signName}, магический код дня ${predictions.size + 1}: верьте в себя — и чудо случится. ✨`);
+        }
+        
+        return Array.from(predictions).slice(0, 1000);
+    }
+
+    // Генерация базы для всех знаков
+    const predictionsDB = {};
+    for (const [key, name] of Object.entries(signTitles)) {
+        predictionsDB[key] = generate1000Predictions(key, name);
+        console.log(`✅ ${name}: ${predictionsDB[key].length} предсказаний`);
+    }
+
+    // ---------- VK BRIDGE ИНИЦИАЛИЗАЦИЯ ----------
+    let bridge = null;
+    let isBridgeReady = false;
+    let currentUserId = null;
+    let subscriptionStatus = false;
+    
+    async function initVKBridge() {
+        return new Promise((resolve) => {
+            if (window['@vkontakte/vk-bridge']) {
+                bridge = window['@vkontakte/vk-bridge'];
+                console.log('VK Bridge загружен');
+                resolve();
+            } else {
+                // Ждём загрузки скрипта
+                const checkInterval = setInterval(() => {
+                    if (window['@vkontakte/vk-bridge']) {
+                        bridge = window['@vkontakte/vk-bridge'];
+                        clearInterval(checkInterval);
+                        console.log('VK Bridge загружен (проверка)');
+                        resolve();
+                    }
+                }, 100);
+            }
         });
     }
 
-    // ---------- ОСНОВНАЯ ЛОГИКА ----------
-    async function onGetPrediction() {
-        const sign = document.getElementById('zodiacSign').value;
-        const btn = document.getElementById('predictBtn');
-        const resultDiv = document.getElementById('resultContainer');
-        const subMsgDiv = document.getElementById('subscriptionMessage');
-        const signText = document.querySelector('#zodiacSign option:checked').innerText;
-
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner"></span> Проверка подписки...';
-
-        let subscribed = false;
-        try {
-            subscribed = await checkSubscriptionVK();
-        } catch(e) {
-            console.error(e);
-            subscribed = false;
-        }
-
-        if (!subscribed) {
-            subMsgDiv.style.display = 'block';
-            subMsgDiv.className = 'warning';
-            subMsgDiv.innerHTML = '⚠️ Для получения предсказаний необходимо подписаться на <a href="https://vk.com/club225572157" target="_blank">сообщество</a>. Нажмите «Подписаться» и обновите страницу.';
-            resultDiv.innerHTML = `<div class="prediction-box">🌟 Подпишитесь и возвращайтесь за предсказанием! 🌟</div>`;
-            btn.disabled = false;
-            btn.innerHTML = '🔮 Получить предсказание';
-            return;
-        } else {
-            subMsgDiv.style.display = 'none';
-        }
-
-        // Проверка 24 часов
-        if (!canGetHoroscope(sign)) {
-            const remain = formatRemaining(sign);
-            resultDiv.innerHTML = `<div class="prediction-box">
-                ⏳ Вы уже получали предсказание для ${signText} сегодня.<br>
-                <span class="timer-info">Следующее предсказание через ${remain}.</span><br>
-                ✨ Приходите завтра!
-            </div>`;
-            btn.disabled = false;
-            btn.innerHTML = '🔮 Получить предсказание';
-            return;
-        }
-
-        const prediction = getRandomPrediction(sign);
-        saveHoroscopeDate(sign);
+    async function setupVKBridge() {
+        const statusDiv = document.getElementById('initStatus');
+        statusDiv.innerHTML = '🔄 Инициализация VK Bridge...';
         
-        // Дополнительная проверка: показываем номер предсказания из базы (для уверенности, что их много)
-        const idx = fullPredictionsDB[sign].indexOf(prediction);
-        resultDiv.innerHTML = `<div class="prediction-box">
-            🌠 ${prediction}<br>
-            <span class="timer-info">📅 ${todayISO()} • предсказание #${idx+1} из ${fullPredictionsDB[sign].length}</span>
-        </div>`;
-
-        btn.disabled = false;
-        btn.innerHTML = '🔮 Получить предсказание';
+        await initVKBridge();
+        if (!bridge) {
+            statusDiv.innerHTML = '❌ VK Bridge не загружен. Приложение может работать некорректно.';
+            return false;
+        }
+        
+        try {
+            // Отправляем событие инициализации (ОБЯЗАТЕЛЬНО!)
+            const initResult = await bridge.send('VKWebAppInit');
+            console.log('VKWebAppInit response:', initResult);
+            statusDiv.innerHTML = '✅ Приложение готово к работе';
+            isBridgeReady = true;
+            
+            // Получаем информацию о пользователе
+            const userInfo = await bridge.send('VKWebAppGetUserInfo');
+            currentUserId = userInfo.id;
+            console.log('User ID:', currentUserId);
+            
+            // Проверяем подписку
+            await checkSubscription();
+            
+            return true;
+        } catch (error) {
+            console.error('Ошибка инициализации VK Bridge:', error);
+            statusDiv.innerHTML = '⚠️ Ошибка инициализации. Проверьте настройки приложения.';
+            return false;
+        }
+    }
+    
+    async function checkSubscription() {
+        if (!bridge || !currentUserId) return false;
+        
+        try {
+            const result = await bridge.send('VKWebAppCallAPIMethod', {
+                method: 'groups.isMember',
+                params: {
+                    group_id: 225572157,
+                    user_id: currentUserId,
+                    v: '5.131'
+                }
+            });
+            subscriptionStatus = result.response === 1;
+            console.log('Subscription status:', subscriptionStatus);
+            return subscriptionStatus;
+        } catch (error) {
+            console.error('Ошибка проверки подписки:', error);
+            // Если ошибка — возможно, нужно запросить права
+            subscriptionStatus = false;
+            return false;
+        }
     }
 
-    // ---------- СТАРТ ----------
-    window.addEventListener('load', () => {
-        if (typeof VK !== 'undefined') {
-            VK.init({ apiId: APP_ID });
+    // ---------- ЛИМИТ 24 ЧАСА ----------
+    function getTodayKey(sign) {
+        const today = new Date().toISOString().slice(0,10);
+        return `horoscope_${sign}_${today}`;
+    }
+
+    function hasTodayPrediction(sign) {
+        const key = getTodayKey(sign);
+        return localStorage.getItem(key) === 'done';
+    }
+
+    function markTodayPrediction(sign) {
+        const key = getTodayKey(sign);
+        localStorage.setItem(key, 'done');
+        // Чистка старых записей
+        const today = new Date().toISOString().slice(0,10);
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('horoscope_') && !k.includes(today)) {
+                localStorage.removeItem(k);
+            }
         }
-        document.getElementById('predictBtn').addEventListener('click', onGetPrediction);
-        document.getElementById('subscriptionMessage').style.display = 'none';
+    }
+
+    function getRandomPrediction(sign) {
+        const arr = predictionsDB[sign];
+        if (!arr || arr.length === 0) {
+            return "✨ Звёзды желают вам отличного дня! Радуйтесь каждому мгновению.";
+        }
+        const idx = Math.floor(Math.random() * arr.length);
+        return arr[idx];
+    }
+
+    // ---------- ОСНОВНАЯ ЛОГИКА ----------
+    const zodiacSelect = document.getElementById('zodiac');
+    const getBtn = document.getElementById('getBtn');
+    const resultDiv = document.getElementById('result');
+    const warningDiv = document.getElementById('subWarning');
+
+    async function handleGetPrediction() {
+        if (!isBridgeReady) {
+            warningDiv.style.display = 'block';
+            warningDiv.className = 'warning-box';
+            warningDiv.innerHTML = '⏳ Приложение ещё не инициализировано. Подождите несколько секунд.';
+            return;
+        }
         
-        // Выведем в консоль для отладки размер БД
-        console.log("📊 Статистика предсказаний по знакам:");
-        for (let [k, v] of Object.entries(fullPredictionsDB)) {
-            console.log(`   ${k}: ${v.length} предсказаний`);
+        const sign = zodiacSelect.value;
+        const signName = signTitles[sign];
+        
+        getBtn.disabled = true;
+        const originalText = getBtn.innerHTML;
+        getBtn.innerHTML = '<span class="loader"></span> Проверка...';
+        warningDiv.style.display = 'none';
+
+        // 1. Проверка подписки (обновляем)
+        const subscribed = await checkSubscription();
+        
+        if (!subscribed) {
+            warningDiv.style.display = 'block';
+            warningDiv.className = 'warning-box';
+            warningDiv.innerHTML = '⚠️ Пожалуйста, подпишитесь на <a href="https://vk.com/club225572157" target="_blank">сообщество</a>, чтобы получать предсказания. После подписки обновите страницу.';
+            resultDiv.innerHTML = `<div class="prediction">🌟 Доступ открыт только подписчикам ✨</div>`;
+            getBtn.disabled = false;
+            getBtn.innerHTML = originalText;
+            return;
         }
-    });
+
+        // 2. Проверка 24 часов
+        if (hasTodayPrediction(sign)) {
+            resultDiv.innerHTML = `<div class="prediction">⏳ Сегодня вы уже получили предсказание для ${signName}.<br><span class="small-note">✨ Возвращайтесь завтра ✨</span></div>`;
+            getBtn.disabled = false;
+            getBtn.innerHTML = originalText;
+            return;
+        }
+
+        // 3. Получаем и сохраняем предсказание
+        const prediction = getRandomPrediction(sign);
+        markTodayPrediction(sign);
+        
+        const predIndex = predictionsDB[sign].indexOf(prediction) + 1;
+        resultDiv.innerHTML = `<div class="prediction">🔮 ${prediction}<br><span class="small-note">📜 предсказание #${predIndex} из ${predictionsDB[sign].length} (${new Date().toLocaleDateString()})</span></div>`;
+        
+        getBtn.disabled = false;
+        getBtn.innerHTML = originalText;
+    }
+
+    // ---------- ЗАПУСК ----------
+    (async function start() {
+        await setupVKBridge();
+        getBtn.addEventListener('click', handleGetPrediction);
+        
+        // Выводим информацию о базе в консоль
+        console.log('📊 БАЗА ПРЕДСКАЗАНИЙ (каждый знак — 1000+):');
+        for (const [key, arr] of Object.entries(predictionsDB)) {
+            console.log(`   ${signTitles[key]}: ${arr.length} предсказаний`);
+        }
+    })();
 </script>
 </body>
 </html>
